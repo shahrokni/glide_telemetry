@@ -2,7 +2,7 @@
 
 import { Box, Typography } from "@mui/material";
 import type { ReactElement } from "react";
-import Header from "./components/MainHeader";
+import { MainHeader } from "./components";
 import Projects from "./views/projects";
 
 function App(): ReactElement {
@@ -11,7 +11,7 @@ function App(): ReactElement {
       id="main-container"
       sx={{ display: "flex", flexDirection: "column", height: "100vh" }}
     >
-      <Header />
+      <MainHeader />
       <Box
         id="workspace"
         sx={{
