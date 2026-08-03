@@ -7,7 +7,7 @@ import type { Entity } from "../base";
 
 export const projectSchema = z.object({
   title: z.string().min(1, "Project name is required"),
-  pilotName: z.string().min(1, "Pilot name is required"),
+  pilot: z.string().optional(),
   date: z.date().optional(),
   glider: gliderTypeSchema,
   desc: z.string().optional(),

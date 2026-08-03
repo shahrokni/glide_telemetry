@@ -8,7 +8,6 @@ export function useCreateProject() {
 
   return useMutation({
     mutationFn: (payload: TProjectPayload) => createProject(payload),
-
     onSuccess: async () => {
       await queryClient.invalidateQueries({
         queryKey: ["projects"],

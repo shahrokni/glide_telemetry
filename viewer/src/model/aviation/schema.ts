@@ -2,8 +2,15 @@
 
 import { z } from "zod";
 
-export const GLIDERS = ["ASK-13", "ASK-21B", "K8"];
+export const GLIDERS_DICTIONARY: Record<(typeof GLIDERS)[number], string> = {
+  ASK13: "ASK 13",
+  ASK21B: "ASK 21B",
+  K8: "K8",
+  LS10st: "LS10-st",
+};
 
-export const gliderTypeSchema = z.enum(GLIDERS);
+export const GLIDERS = ["ASK13", "ASK21B", "K8", "LS10st"];
+
+export const gliderTypeSchema = z.enum(GLIDERS).optional();
 
 export type TGlider = z.infer<typeof gliderTypeSchema>;

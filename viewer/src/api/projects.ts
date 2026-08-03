@@ -2,31 +2,27 @@
 
 import { projectSchema, type Project } from "../model";
 
-export type TProjectPayload = Pick<
-  Project,
-  "title" | "pilotName" | "igc" | "desc" | "glider"
->;
+export type TProjectPayload = Pick<Project, "title" | "pilot" | "igc" | "desc">;
+export type TProjectResponse = Project;
 
 export const createProject = async (
   payload: TProjectPayload,
 ): Promise<Project> => {
-  const formData = new FormData();
-
-  for (const key in payload) {
-    const value = payload[key as keyof TProjectPayload];
-    if (!value) continue;
-    formData.append(key, value);
-  }
-
-  const response = await fetch("/api/projects", {
+  const response = await fetch("/api/v1/projects", {
     method: "POST",
-    body: formData,
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
   });
-  const responseBody: Project = await response.json();
 
   if (!response.ok) {
-    throw new Error("Could not create project");
+    const errorBody = await response.text();
+    throw new Error(
+      `Could not create project: ${response.status} ${errorBody}`,
+    );
   }
 
+  const responseBody: TProjectResponse = await response.json();
   return projectSchema.parse(responseBody);
 };
